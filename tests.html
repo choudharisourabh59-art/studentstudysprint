@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>StudySprint unit tests</title>
+<style>body{font:15px system-ui;max-width:760px;margin:2rem auto;padding:0 1rem}.p{color:#15803d}.f{color:#b91c1c}li{margin:.25rem 0}</style></head>
+<body><h1>StudySprint unit tests</h1><p id="sum"></p><ul id="out"></ul>
+<script src="../js/utils.js"></script><script src="../js/logic.js"></script><script src="harness.js"></script><script src="tests.js"></script>
+<script>
+const r = runAll();
+document.getElementById('sum').textContent = r.filter(x => x.pass).length + ' / ' + r.length + ' passed';
+document.getElementById('out').innerHTML = r.map(x => '<li class="' + (x.pass ? 'p' : 'f') + '">' + (x.pass ? '✔ ' : '✘ ') + x.name + (x.err ? ' — ' + x.err : '') + '</li>').join('');
+</script></body></html>
